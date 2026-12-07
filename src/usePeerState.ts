@@ -85,7 +85,7 @@ function clonePeerStateValue<T extends PeerStateValue>(value: T): T {
     const clone: { [key: string]: PeerStateValue } = {};
 
     for (const [key, nestedValue] of Object.entries(value)) {
-      clone[key] = clonePeerStateValue(nestedValue);
+      Object.defineProperty(clone, key, { value: clonePeerStateValue(nestedValue), enumerable: true, configurable: true, writable: true });
     }
 
     return clone as T;
@@ -141,7 +141,7 @@ function arePeerStateValuesEqual(
     }
 
     for (const key of leftKeys) {
-      if (!(key in right) || !arePeerStateValuesEqual(left[key], right[key])) {
+      if (!Object.prototype.hasOwnProperty.call(right, key) || !arePeerStateValuesEqual(left[key], right[key])) {
         return false;
       }
     }
@@ -174,7 +174,7 @@ function materializePeerStateValue(value: unknown): PeerStateValue {
     const objectValue: { [key: string]: PeerStateValue } = {};
 
     for (const [key, nestedValue] of value.entries()) {
-      objectValue[key] = materializePeerStateValue(nestedValue);
+      Object.defineProperty(objectValue, key, { value: materializePeerStateValue(nestedValue), enumerable: true, configurable: true, writable: true });
     }
 
     return objectValue;
@@ -188,7 +188,7 @@ function materializePeerStateValue(value: unknown): PeerStateValue {
     const objectValue: { [key: string]: PeerStateValue } = {};
 
     for (const [key, nestedValue] of Object.entries(value)) {
-      objectValue[key] = materializePeerStateValue(nestedValue);
+      Object.defineProperty(objectValue, key, { value: materializePeerStateValue(nestedValue), enumerable: true, configurable: true, writable: true });
     }
 
     return objectValue;
