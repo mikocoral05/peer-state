@@ -1,5 +1,5 @@
 {
-  "name": "@YOUR_GITHUB_USERNAME/peer-state",
+  "name": "peer-state",
   "version": "1.0.0",
   "description": "Serverless real-time React state sync over WebRTC with Yjs",
   "main": "./dist/index.js",
@@ -38,7 +38,7 @@
   "author": "",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR_GITHUB_USERNAME/peer-state.git"
+    "url": "https://github.com/mikocoral05/peer-state.git"
   },
   "license": "MIT",
   "funding": [
@@ -62,26 +62,26 @@
   },
   "dependencies": {
     "y-webrtc": "^10.3.0",
-    "yjs": "^13.6.30"
+    "yjs": "^13.6.33"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",
     "@semantic-release/github": "^11.0.6",
-    "@semantic-release/npm": "^12.0.2",
-    "@semantic-release/release-notes-generator": "^14.1.0",
-    "semantic-release": "^25.0.3",
+    "@semantic-release/npm": "^13.2.0",
+    "@semantic-release/release-notes-generator": "^14.1.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
     "@vitest/coverage-v8": "^4.1.5",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/react": "^16.3.2",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
-    "jsdom": "^29.0.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.0.0",
+    "jsdom": "^29.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "semantic-release": "^25.0.9",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
     "vitest": "^4.1.5"
   },
   "publishConfig": {
